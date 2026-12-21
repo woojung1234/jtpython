@@ -1,0 +1,21 @@
+# 25501 재귀의 귀재
+# https://www.acmicpc.net/problem/25501
+
+import sys
+input = sys.stdin.readline
+
+def recursion(s, l, r):
+    global cnt
+    cnt += 1
+    if l >= r: return 1
+    elif s[l] != s[r]: return 0
+    else: 
+        return recursion(s, l+1, r-1)
+def isPalindrome(s):
+    return recursion(s, 0, len(s)-1)
+
+n = int(input())
+for i in range(n):
+    cnt = 0
+    a = input().rstrip()
+    print(isPalindrome(a),cnt)
